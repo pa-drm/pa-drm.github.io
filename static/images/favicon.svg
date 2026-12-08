@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PA-DRM Icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)"/>
+  <!-- Robotic gripper top yoke -->
+  <path d="M22 14h20v6H22z" fill="#ffffff" opacity="0.95"/>
+  <path d="M20 20v12h4V20zm20 0v12h4V20z" fill="#ffffff" opacity="0.9"/>
+  <!-- Payload bounding box proxy -->
+  <rect x="25" y="25" width="14" height="22" rx="2.5" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="3 2"/>
+  <rect x="28" y="28" width="8" height="16" rx="1.5" fill="#99f6e4" opacity="0.88"/>
+</svg>

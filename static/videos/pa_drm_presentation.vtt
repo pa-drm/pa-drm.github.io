@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.200
+This video introduces our work: Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation.
+
+2
+00:00:09.200 --> 00:00:15.588
+Open-vocabulary robotic manipulation has seen rapid progress thanks to Vision-Language Models.
+
+3
+00:00:15.588 --> 00:00:24.151
+However, turning a high-level intent into reliable physical motion after an object has been picked remains a major bottleneck.
+
+4
+00:00:24.151 --> 00:00:30.335
+Today, I will show how our system, PA-DRM, closes this critical post-grasp feasibility gap.
+
+5
+00:00:30.335 --> 00:00:33.462
+Let us start with the core problem we address.
+
+6
+00:00:33.462 --> 00:00:41.957
+Upstream Vision-Language Models excel at analyzing free-form instructions and identifying target objects and placement sites.
+
+7
+00:00:41.957 --> 00:00:51.063
+They output spatial constraints or end-effector poses, but crucially, these models reason purely in task space before the pick occurs.
+
+8
+00:00:51.063 --> 00:00:56.364
+Once the robot grasps the object, its physical geometry changes fundamentally.
+
+9
+00:00:56.364 --> 00:01:05.131
+The robot is no longer just a 7-degree-of-freedom arm; it is now a combined arm-payload system with an expanded collision volume.
+
+10
+00:01:05.131 --> 00:01:15.325
+As shown on the right, a path that appears graph-reachable for the empty hand will collide with shelf walls or obstacles once the payload is attached.
+
+11
+00:01:15.325 --> 00:01:19.810
+We call this discrepancy the post-grasp execution-feasibility gap.
+
+12
+00:01:19.810 --> 00:01:28.542
+We formalize placement intent as a structured interface I, capturing semantic targets, geometric cues, and support constraints.
+
+13
+00:01:28.542 --> 00:01:36.518
+Attaching a payload geometry shrinks the free configuration space Q-free, which shrinks the admissible goal set Q-g.
+
+14
+00:01:36.518 --> 00:01:47.176
+Furthermore, a route is physically executable only if every intermediate configuration satisfies continuous collision checking under the arm-payload model.
+
+15
+00:01:47.176 --> 00:01:55.977
+Traditional planners often return routes that are graph-reachable on an offline roadmap but execution-invalid in physical space.
+
+16
+00:01:55.977 --> 00:02:04.090
+Our goal is to ensure continuous geometry consistency across goal selection, edge checking, and trajectory refinement.
+
+17
+00:02:04.090 --> 00:02:11.041
+Our solution is PA-DRM, a lightweight post-grasp execution layer built on three key principles.
+
+18
+00:02:11.041 --> 00:02:20.919
+First, we construct a grasp-conditioned payload proxy online from partial point clouds, without requiring pre-registered 3D CAD meshes.
+
+19
+00:02:20.919 --> 00:02:29.553
+Second, we apply this proxy consistently across all planner stages while reusing precomputed offline Dynamic Roadmaps.
+
+20
+00:02:29.553 --> 00:02:33.138
+Third, we introduce cross-stage failure feedback.
+
+21
+00:02:33.138 --> 00:02:45.650
+When an edge or trajectory refinement fails, we update node costs dynamically, steering subsequent graph searches away from blocked corridors without rebuilding the graph.
+
+22
+00:02:45.650 --> 00:02:49.033
+This figure shows the end-to-end PA-DRM pipeline.
+
+23
+00:02:49.033 --> 00:02:55.524
+On the left, language-conditioned perception provides placement intent and the grasp snapshot.
+
+24
+00:02:55.524 --> 00:02:59.528
+From partial depth observations, we fit the payload proxy.
+
+25
+00:02:59.528 --> 00:03:11.888
+In the top-right, candidate goal poses retrieved from the DRM pose-map are filtered under the attached payload collision model to select a collision-free goal joint configuration.
+
+26
+00:03:11.888 --> 00:03:25.490
+At the bottom, our GPU-accelerated roadmap performs online validation, updating local failure counters to steer search to alternative sparse corridors until a fully verified trajectory is executed.
+
+27
+00:03:25.490 --> 00:03:31.998
+To construct the proxy, we filter visible point clouds using RANSAC to remove support planes.
+
+28
+00:03:31.998 --> 00:03:40.326
+We align the bounding box z-axis with world gravity and the x-axis with the primary horizontal component of the object.
+
+29
+00:03:40.326 --> 00:03:50.124
+Crucially, we apply asymmetric padding: lateral axes are padded by delta, while the vertical axis is padded by plus 2-delta strictly upward.
+
+30
+00:03:50.124 --> 00:03:54.673
+This guarantees that padding never extends below the object base.
+
+31
+00:03:54.673 --> 00:04:04.540
+The resulting proxy is a compact bounding volume locked to the gripper, providing a reliable collision representation for real-time planning.
+
+32
+00:04:04.540 --> 00:04:11.068
+Goal selection must ensure that the robot can reach the placement pose without payload collision.
+
+33
+00:04:11.068 --> 00:04:17.730
+PA-DRM reduces placement intent to a nominal pose and retrieves candidate inverse-kinematics seeds.
+
+34
+00:04:17.730 --> 00:04:26.343
+We then refine these seeds using local inverse kinematics optimization while evaluating collision against the arm-payload proxy.
+
+35
+00:04:26.343 --> 00:04:38.860
+A lexicographic key selects the configuration minimizing pose, orientation, and joint displacement errors, guaranteeing that the selected goal is collision-free for the composite system.
+
+36
+00:04:38.860 --> 00:04:46.611
+During roadmap search, candidate paths may hit continuous edge collisions or fail during convex region refinement.
+
+37
+00:04:46.611 --> 00:04:53.886
+Rather than retrying blindly or discarding the roadmap, PA-DRM maintains a query-local failure counter a-v.
+
+38
+00:04:53.886 --> 00:05:02.929
+Whenever an edge check fails or SCS refinement returns no finite trajectory, penalty weights are added to the affected roadmap nodes.
+
+39
+00:05:02.929 --> 00:05:15.100
+The updated edge cost biases A-star search toward alternative sparse corridors, enabling rapid route adaptation within a single query while preserving the offline graph structure.
+
+40
+00:05:15.100 --> 00:05:21.329
+We evaluated PA-DRM across 1,440 simulation trials over 16 frozen interfaces.
+
+41
+00:05:21.329 --> 00:05:34.759
+In the fixed-goal benchmark shown here, PA-DRM achieves 99.0% Task Success Rate, compared to 30.8% for empty-hand planning and 49.0% for fixed end-effector inflation.
+
+42
+00:05:34.759 --> 00:05:50.777
+Furthermore, when evaluated under an RRT-Connect backend, our payload proxy achieved 80.6% task success, outperforming an exact registered ground-truth CAD mesh at 74.0% with half the planning time.
+
+43
+00:05:50.777 --> 00:05:58.220
+This proves that exact shape recovery is not necessary for post-grasp execution feasibility.
+
+44
+00:05:58.220 --> 00:06:10.439
+In the full open-vocabulary placement pipeline with online goal selection, PA-DRM maintains a 93.5% Task Success Rate across 1,440 trials.
+
+45
+00:06:10.439 --> 00:06:24.606
+In tight, cluttered shelf environments—where payload collisions are most severe—PA-DRM reaches 94.5% success, completely eliminating goal-projection exhaustion.
+
+46
+00:06:24.606 --> 00:06:29.830
+The mean planning time remains sub-second at 0.683 seconds.
+
+47
+00:06:29.830 --> 00:06:38.263
+We validated PA-DRM on a physical 7-degree-of-freedom Franka Panda robot manipulating objects into a shelf.
+
+48
+00:06:38.263 --> 00:06:54.971
+Across 45 trials, 15 per method, and scored by an annotator blind to the payload geometry, PA-DRM achieved 86.7% placement success, whereas empty-hand planning failed in 93.3% of trials due to payload collisions.
+
+49
+00:06:54.971 --> 00:07:08.763
+The third card reports a separate simulation study, not a hardware result: our 720-trial failure-feedback ablation over 12 fixed cases raises task success from 85.3% to 95.8%.
+
+50
+00:07:08.763 --> 00:07:20.270
+The gain is topology-dependent, largest where the roadmap already contains an alternative sparse corridor, and it can cost extra search elsewhere.
+
+51
+00:07:20.270 --> 00:07:32.310
+Real-world experiment comparisons on the physical Franka Panda robot: baselines collide or stall, while our payload proxy achieves smooth, collision-free placement.
+
+52
+00:07:32.310 --> 00:07:46.680
+To summarize: we formalize the post-grasp execution-feasibility gap and present PA-DRM, an end-to-end execution layer combining a grasp-conditioned payload proxy with failure-feedback DRM planning.
+
+53
+00:07:46.680 --> 00:07:56.235
+Our core takeaway is that post-grasp execution feasibility requires continuous geometry consistency, not exact mesh reconstruction.
+
+54
+00:07:56.235 --> 00:08:02.362
+Code, data, and per-trial records for all reported trials accompany this submission.
+
+55
+00:08:02.362 --> 00:08:04.040
+Thank you for watching.
+

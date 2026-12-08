@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PA-DRM: Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation</title>
+  <meta name="description" content="Project page for Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation (AAAI 2027). PA-DRM closes the post-grasp execution-feasibility gap with a grasp-conditioned payload proxy and cross-stage failure feedback.">
+  <meta name="keywords" content="Open-Vocabulary Manipulation, Dynamic Roadmap, Motion Planning, Post-Grasp Planning, Payload-Aware Planning, AAAI 2027, Robotics">
+
+  <!-- Open Graph / Social Media Metadata -->
+  <meta property="og:title" content="Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation">
+  <meta property="og:description" content="AAAI 2027 — PA-DRM closes the post-grasp execution-feasibility gap using a grasp-conditioned payload proxy on a reusable GPU-accelerated roadmap.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pa-drm.github.io/">
+  <meta property="og:image" content="https://pa-drm.github.io/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation">
+  <meta name="twitter:description" content="AAAI 2027 — PA-DRM achieves 93.5% full-pipeline task success across 1,440 simulation trials and 86.7% on a physical Franka Panda.">
+  <meta name="twitter:image" content="https://pa-drm.github.io/static/images/social_preview.png">
+
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+  <link rel="stylesheet" href="static/css/index.css?v=7">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Structured Data for Google Scholar / Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Weibing Li",
+        "affiliation": { "@type": "Organization", "name": "Sun Yat-sen University" }
+      },
+      {
+        "@type": "Person",
+        "name": "Yuhang Wang",
+        "affiliation": { "@type": "Organization", "name": "Sun Yat-sen University" }
+      },
+      {
+        "@type": "Person",
+        "name": "Yehui Li",
+        "affiliation": { "@type": "Organization", "name": "Sun Yat-sen University" }
+      }
+    ],
+    "datePublished": "2027",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AAAI Conference on Artificial Intelligence (AAAI 2027)"
+    },
+    "url": "https://pa-drm.github.io/",
+    "image": "https://pa-drm.github.io/static/images/social_preview.png",
+    "description": "PA-DRM connects VLM-instantiated placement intent to configuration-space motion using a grasp-conditioned payload proxy and cross-stage failure feedback."
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Publication Header -->
+  <section class="hero publication-header" id="overview">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">
+          Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation
+        </h1>
+
+        <div class="publication-authors">
+          <span class="author-block"><a href="#overview">Weibing Li</a><sup>*</sup>,</span>
+          <span class="author-block"><a href="#overview">Yuhang Wang</a>,</span>
+          <span class="author-block"><a href="#overview">Yehui Li</a></span>
+        </div>
+        <div class="publication-affiliations">
+          <span class="author-block">Sun Yat-sen University</span>
+        </div>
+        <div class="publication-author-notes">
+          <span><sup>*</sup>Corresponding author</span>
+        </div>
+        <div class="publication-venue">AAAI 2027</div>
+
+        <div class="publication-links">
+          <span class="link-block">
+            <a href="static/pdfs/paper.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-pdf"></i></span>
+              <span>Paper</span>
+            </a>
+          </span>
+          <!-- TODO: Update arXiv URL once camera-ready preprint is posted -->
+          <span class="link-block">
+            <a href="#" class="external-link button is-normal is-rounded is-dark" title="TODO: Add arXiv link">
+              <span class="icon"><i class="ai ai-arxiv"></i></span>
+              <span>arXiv</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="static/pdfs/supplement.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-file-alt"></i></span>
+              <span>Supplement</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="#presentation-video" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-play"></i></span>
+              <span>Video</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="static/pdfs/slides.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-desktop"></i></span>
+              <span>Slides</span>
+            </a>
+          </span>
+          <!-- TODO: Update to specific code repository URL under pa-drm once released -->
+          <span class="link-block">
+            <a href="https://github.com/pa-drm" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark" title="GitHub Organization (pa-drm)">
+              <span class="icon"><i class="fab fa-github"></i></span>
+              <span>Code</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-quote-right"></i></span>
+              <span>BibTeX</span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Video Presentation -->
+  <section class="section teaser-section" id="presentation-video">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">Video Presentation</h2>
+      <p class="section-lead has-text-centered">
+        8-minute narrated slide walkthrough with seekbar chapter markers, playback speed controls, and optional English captions.
+      </p>
+
+      <div class="talk-video-shell">
+        <video id="presentation-player" controls playsinline preload="metadata" poster="static/images/posters/presentation_poster.jpg">
+          <source src="static/videos/pa_drm_presentation.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="static/videos/pa_drm_presentation.vtt">
+        </video>
+      </div>
+      <p class="talk-subcaption">
+        Enable English CC or adjust playback speed in player settings &middot;
+        <a href="static/pdfs/slides.pdf" target="_blank" rel="noopener">Download Presentation Slides (PDF)</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Experiment Demonstrations (Side-by-Side Comparison) + TL;DR -->
+  <section class="section is-light-band" id="demonstration">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">Experiment Demonstrations</h2>
+      <div class="video-theater is-real">
+        <div class="theater-domain-row">
+          <div class="theater-domain-switcher" role="group" aria-label="Experiment Domain Switcher">
+            <button type="button" class="domain-switch-btn is-active" data-theater-domain="real">
+              Real-World Franka Panda
+            </button>
+            <button type="button" class="domain-switch-btn" data-theater-domain="sim">
+              MuJoCo Simulation
+            </button>
+          </div>
+          <div class="theater-subtitle-note">
+            Side-by-side comparison under identical VLM intent and grasp
+          </div>
+        </div>
+
+        <div class="theater-topbar">
+          <div id="theater-task-tabs" class="theater-object-tabs" role="group" aria-label="Experiment Task Selector">
+            <button type="button" class="theater-obj-btn is-active" data-theater-obj="zebra">Zebra</button>
+            <button type="button" class="theater-obj-btn" data-theater-obj="bottle">Bottle</button>
+            <button type="button" class="theater-obj-btn" data-theater-obj="cow">Cow</button>
+          </div>
+
+          <div class="theater-transport">
+            <button type="button" id="theater-restart" class="theater-ctrl-btn">
+              <i class="fas fa-redo" aria-hidden="true"></i> Replay Sync
+            </button>
+          </div>
+        </div>
+
+        <div class="theater-prompt-strip">
+          <span id="theater-prompt">Physical Franka Panda · "Place the zebra on the second shelf" (1080p HD)</span>
+          <span id="theater-status" class="theater-status-meta">Real-World Zebra (5 trials/method) — EH: 0/5 · FI: 2/5 · PA-DRM (PP): 4/5</span>
+        </div>
+
+        <div class="columns is-multiline">
+          <div class="column is-4">
+            <div class="video-slot-shell">
+              <div class="video-slot-header">
+                <span class="video-slot-title">Empty-Hand (EH)</span>
+                <span id="badge-slot-eh" class="video-outcome-badge is-baseline">0/5 &middot; Collision</span>
+              </div>
+              <div class="video-frame-wrap">
+                <video id="video-slot-eh" src="static/videos/real_zebra_eh.mp4" poster="static/images/posters/real_zebra_eh.jpg" autoplay controls muted loop playsinline preload="auto"></video>
+              </div>
+              <p id="note-slot-eh" class="video-slot-note">Empty-Hand ignores the grasped zebra and drives it directly into the shelf frame.</p>
+            </div>
+          </div>
+
+          <div class="column is-4">
+            <div class="video-slot-shell">
+              <div class="video-slot-header">
+                <span class="video-slot-title">Fixed Inflation (FI)</span>
+                <span id="badge-slot-fi" class="video-outcome-badge is-baseline">2/5 &middot; Collision</span>
+              </div>
+              <div class="video-frame-wrap">
+                <video id="video-slot-fi" src="static/videos/real_zebra_fi.mp4" poster="static/images/posters/real_zebra_fi.jpg" autoplay controls muted loop playsinline preload="auto"></video>
+              </div>
+              <p id="note-slot-fi" class="video-slot-note">Fixed isotropic inflation either collides on tight approach or drops the zebra before seating.</p>
+            </div>
+          </div>
+
+          <div class="column is-4">
+            <div class="video-slot-shell is-ours">
+              <div class="video-slot-header">
+                <span class="video-slot-title">PA-DRM (Ours)</span>
+                <span id="badge-slot-pp" class="video-outcome-badge is-ours-pill">4/5 &middot; Success</span>
+              </div>
+              <div class="video-frame-wrap">
+                <video id="video-slot-pp" src="static/videos/real_zebra_pp.mp4" poster="static/images/posters/real_zebra_pp.jpg" autoplay controls muted loop playsinline preload="auto"></video>
+              </div>
+              <p id="note-slot-pp" class="video-slot-note">PA-DRM validates the arm-payload proxy online and places the zebra cleanly on shelf two.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tldr-box">
+        <strong>TL;DR:</strong> Grasping an object alters the arm&rsquo;s collision geometry, causing empty-hand roadmap paths to collide during placement. <strong>PA-DRM</strong> constructs a registration-free, grasp-conditioned payload proxy online and feeds collision/refinement failures back into roadmap search&mdash;achieving <strong>93.5%</strong> full-pipeline task success in simulation (vs. 28.1% empty-hand) and <strong>86.7%</strong> on a physical Franka Panda.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Abstract -->
+  <section class="section" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered section-title">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Open-vocabulary manipulation systems can infer semantic targets and placement constraints. Unfortunately, even when the placement intent is correct and the grasp succeeds, execution remains brittle when planning ignores the altered arm-payload geometry. To address this issue, we propose the <strong>Payload-Aware Dynamic Roadmap (PA-DRM)</strong> system, a post-grasp execution layer that reuses the offline roadmap while incorporating the payload into the collision model.
+            </p>
+            <p>
+              From a placement interface instantiated by a vision-language model (VLM) and a verified grasp, PA-DRM builds a grasp-conditioned payload proxy that is consistently applied to goal selection, edge collision checking, trajectory refinement, and final trajectory checking. We further introduce cross-stage failure feedback, which converts collision-checking and refinement failures into search-cost updates that steer subsequent roadmap searches toward alternative corridors, without rebuilding the roadmap.
+            </p>
+            <p>
+              To verify PA-DRM, we perform comparative simulations and experiments. Over 1,440 trials on 16 frozen placement interfaces, PA-DRM achieves a task success rate of <strong>93.5%</strong>, outperforming baselines that ignore the payload (<strong>28.1%</strong>) or use fixed end-effector inflation (<strong>35.6%</strong>). Under a shared RRT-Connect backend, the payload proxy achieves higher task success than a registered ground-truth mesh (<strong>80.6% vs. 74.0%</strong>), indicating that exact shape recovery is not a prerequisite for post-grasp feasibility. A 720-trial ablation and an equal-attempt-cap follow-up show that the failure-feedback effect is topology-dependent rather than a uniform speedup. Physical experiments demonstrate end-to-end feasibility.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Motivation -->
+  <section class="section is-light-band" id="motivation">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">The Post-Grasp Execution-Feasibility Gap</h2>
+      <p class="section-lead has-text-justified">
+        Once an object is grasped, its carried swept volume alters the robot&rsquo;s effective collision geometry. Paths that are valid for the empty hand on a precomputed roadmap frequently drive the payload into cluttered obstacles (such as shelf dividers), making them <em>graph-reachable but execution-invalid</em>. Conversely, relying on pre-registered 3D meshes or single-view shape completion is brittle under partial observation and occlusion.
+      </p>
+
+      <div class="figure-block">
+        <div class="zoomable-figure" role="button" tabindex="0" data-caption="The post-grasp execution-feasibility gap: (a) semantic placement intent from VLM, (b) empty-hand roadmap reachability, (c) graph-reachable but execution-invalid route due to payload swept volume, and (d) PA-DRM payload proxy construction and corridor redirection.">
+          <img src="static/images/motivation.png" alt="The post-grasp execution-feasibility gap and PA-DRM validation overview">
+          <span class="zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
+        </div>
+        <p class="figure-caption">
+          <strong>Figure 1.</strong> (a) A vision-language module supplies semantic placement intent. (b) An empty-hand roadmap path appears graph-reachable. (c) After grasping, the payload swept volume collides with shelf obstacles, making the route execution-invalid. (d) <strong>PA-DRM</strong> builds a grasp-conditioned payload proxy $\hat{P}$ from partial target observations and the grasp pose, redirecting search to a payload-safe corridor without rebuilding the offline roadmap.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Method Overview -->
+  <section class="section" id="method">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">Method: Payload-Aware Dynamic Roadmap</h2>
+      <p class="section-lead has-text-centered">
+        PA-DRM connects VLM-instantiated placement intent $\mathcal{I} = (\xi_{\mathrm{sem}}, \xi_{\mathrm{geo}}, \xi_{\mathrm{sup}}, \xi_{\mathrm{adm}})$ to joint configuration-space motion on a reused GPU-accelerated roadmap.
+      </p>
+
+      <div class="figure-block mb-5">
+        <div class="zoomable-figure" role="button" tabindex="0" data-caption="PA-DRM framework overview: payload proxy construction, intent-constrained goal selection, payload-aware roadmap activation and A* search with failure feedback, and continuous trajectory refinement and validation.">
+          <img src="static/images/framework.png" alt="PA-DRM Framework Overview">
+          <span class="zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
+        </div>
+        <p class="figure-caption">
+          <strong>Figure 2. Architecture overview.</strong> Left: language-conditioned perception produces a frozen placement intent $\mathcal{I}$ and a grasp-completed state $x_{\mathrm{start}}$. Top: target observation and EE pose construct $\hat{P}$, which filters pose-map and IK candidates into $\mathcal{G}$. Bottom: the reused roadmap $G_k$ is validated under the arm-payload model, feeding edge and refinement failures back into search costs before final verification.
+        </p>
+      </div>
+
+      <div class="columns is-multiline">
+        <div class="column is-6">
+          <div class="method-card">
+            <div class="method-card-title">
+              <span class="method-step-badge">1</span>
+              <span>Grasp-Conditioned Payload Proxy ($\hat{P}$)</span>
+            </div>
+            <p>
+              From the target mask and backprojected cloud $\mathcal{P}_{\mathrm{vis}}$, RANSAC support-plane rejection and outlier filtering yield $\mathcal{P}_{\mathrm{ee}}$. A gravity-aligned PCA bounding box $\hat{P}=(X_{\mathrm{ee},P}, d)$ is fitted relative to the EE without any pre-registered mesh or learned shape completion model.
+            </p>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="method-card">
+            <div class="method-card-title">
+              <span class="method-step-badge">2</span>
+              <span>Intent-Constrained Goal Selection ($\mathcal{G}$)</span>
+            </div>
+            <p>
+              Constraints in $\mathcal{I}$ map to a nominal EE pose $X_{\mathrm{nom}}=\rho(\mathcal{I})$. Pose-map seeds and local IK refinements are filtered by $\mathcal{G}=\mathcal{C}\cap\mathcal{Q}_{\mathrm{task}}(\mathcal{I})\cap\mathcal{Q}_{\mathrm{free}}(\hat{P},\mathcal{V})$ and ranked lexicographically by pose/alignment error and joint distance.
+            </p>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="method-card">
+            <div class="method-card-title">
+              <span class="method-step-badge">3</span>
+              <span>Consistent Payload-Aware DRM Planning</span>
+            </div>
+            <p>
+              The offline GPU-accelerated roadmap is reused unchanged. Every collision-sensitive step&mdash;start/goal connection, lazy continuous edge checking $\mathrm{Safe}(u,v;\hat{P},\mathcal{V})$, shortcutting, EI-ZO/SCS convex-region refinement, and final validation&mdash;attaches $\hat{P}$ uniformly as an EE primitive.
+            </p>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="method-card">
+            <div class="method-card-title">
+              <span class="method-step-badge">4</span>
+              <span>Cross-Stage Failure Feedback ($c_{\mathrm{A1}}$)</span>
+            </div>
+            <p>
+              Query-local penalties $a(v)=a_{\mathrm{edge}}(v)+a_{\mathrm{scs}}(v)$ combine rejected segments leaving $v$ and SCS refinement failures ($\kappa=10$). Updating $c_{\mathrm{A1}}(u,v;\mathcal{I}) = c_{\mathrm{task}} + \lambda_f(a(u)+a(v))$ steers subsequent $A^*$ calls toward alternative sparse corridors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Experiments -->
+  <section class="section is-light-band" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-title">Experiments</h2>
+      <p class="section-lead has-text-centered">
+        Evaluated across <strong>5,565 total trials</strong>: 5,520 controlled MuJoCo simulations spanning 16 frozen VLM placement interfaces (full pipeline, fixed-goal RRT-Connect vs. ground-truth mesh, and failure-feedback ablation) plus 45 blind-audited physical Franka Panda trials.
+      </p>
+
+      <!-- Subsection A: Quantitative Benchmarks -->
+      <h3 class="title is-4 subsection-title">Quantitative Results</h3>
+
+      <div class="tabs is-toggle benchmark-tabs mb-4" role="tablist" aria-label="Benchmark Result Tables">
+        <ul>
+          <li class="is-active">
+            <a href="#tab-full-pipeline" data-tab-target="tab-full-pipeline" role="tab" aria-selected="true" aria-controls="tab-full-pipeline">
+              <span>Full Placement Pipeline (Table 3)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-fixed-goal" data-tab-target="tab-fixed-goal" role="tab" aria-selected="false" aria-controls="tab-fixed-goal">
+              <span>Fixed-Goal &amp; Proxy vs. GT Mesh (Table 2)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tab-ablation" data-tab-target="tab-ablation" role="tab" aria-selected="false" aria-controls="tab-ablation">
+              <span>Failure-Feedback Ablation (Table 4)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tab 1: Full Placement Pipeline -->
+      <div id="tab-full-pipeline" class="tab-panel is-active" role="tabpanel">
+        <div class="table-card">
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="has-text-right">Planning SR</th>
+                  <th class="has-text-right">Task SR</th>
+                  <th class="has-text-right">Plan Time (s)</th>
+                  <th class="has-text-right">Traj. Time (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-group-header">
+                  <td colspan="5">Simulation: 16 frozen interfaces, $N=480$ trials/method (1,440 total, online goal selection)</td>
+                </tr>
+                <tr>
+                  <td>Empty Hand (EH)</td>
+                  <td class="has-text-right">447 (93.1%)</td>
+                  <td class="has-text-right">135 (28.1%)</td>
+                  <td class="has-text-right">0.277</td>
+                  <td class="has-text-right"><strong>5.148</strong></td>
+                </tr>
+                <tr>
+                  <td>Fixed Inflation (FI)</td>
+                  <td class="has-text-right">415 (86.5%)</td>
+                  <td class="has-text-right">171 (35.6%)</td>
+                  <td class="has-text-right"><strong>0.265</strong></td>
+                  <td class="has-text-right">6.671</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Payload Proxy &mdash; <strong>PP (ours)</strong></td>
+                  <td class="has-text-right"><strong>478 (99.6%)</strong></td>
+                  <td class="has-text-right"><strong>449 (93.5%)</strong></td>
+                  <td class="has-text-right">0.683</td>
+                  <td class="has-text-right">5.962</td>
+                </tr>
+                <tr class="is-group-header">
+                  <td colspan="5">Physical Hardware (Franka Panda): bottle / cow / zebra, $N=15$ trials/method (45 total, blind human audit)</td>
+                </tr>
+                <tr>
+                  <td>Empty Hand (EH)</td>
+                  <td class="has-text-right">15 (100.0%)</td>
+                  <td class="has-text-right">1 (6.7%)</td>
+                  <td class="has-text-right"><strong>0.360</strong></td>
+                  <td class="has-text-right"><strong>5.549</strong></td>
+                </tr>
+                <tr>
+                  <td>Fixed Inflation (FI)</td>
+                  <td class="has-text-right">15 (100.0%)</td>
+                  <td class="has-text-right">6 (40.0%)</td>
+                  <td class="has-text-right">0.598</td>
+                  <td class="has-text-right">8.482</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Payload Proxy &mdash; <strong>PP (ours)</strong></td>
+                  <td class="has-text-right"><strong>15 (100.0%)</strong></td>
+                  <td class="has-text-right"><strong>13 (86.7%)</strong></td>
+                  <td class="has-text-right">0.760</td>
+                  <td class="has-text-right">6.632</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-takeaway">
+            <strong>Summary:</strong> PP eliminates goal-projection exhaustion (0/2/29 failures vs. 30/3/312 for EH and 30/35/244 for FI). On cluttered shelves, PP achieves <strong>94.5%</strong> task success vs. <strong>20.5%</strong> (EH) and <strong>28.3%</strong> (FI) in sub-second planning time (<strong>0.683 s</strong>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Fixed-Goal Benchmark -->
+      <div id="tab-fixed-goal" class="tab-panel" role="tabpanel" hidden>
+        <div class="table-card">
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr>
+                  <th>Backend</th>
+                  <th>Geometry</th>
+                  <th class="has-text-right">Planning Success</th>
+                  <th class="has-text-right">Task Success</th>
+                  <th class="has-text-right">Success | Plan</th>
+                  <th class="has-text-right">Plan Fail.</th>
+                  <th class="has-text-right">Post-Plan Fail.</th>
+                  <th class="has-text-right">Mean Time (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-group-header">
+                  <td colspan="8">GPU Dynamic Roadmap (DRM) &mdash; 480 trials/geometry across 16 shared feasible goals</td>
+                </tr>
+                <tr>
+                  <td>DRM</td>
+                  <td>EH</td>
+                  <td class="has-text-right">480/480 (100.0%)</td>
+                  <td class="has-text-right">148/480 (30.8%)</td>
+                  <td class="has-text-right">30.8%</td>
+                  <td class="has-text-right">0</td>
+                  <td class="has-text-right">332</td>
+                  <td class="has-text-right">0.260</td>
+                </tr>
+                <tr>
+                  <td>DRM</td>
+                  <td>FI</td>
+                  <td class="has-text-right">473/480 (98.5%)</td>
+                  <td class="has-text-right">235/480 (49.0%)</td>
+                  <td class="has-text-right">49.7%</td>
+                  <td class="has-text-right">7</td>
+                  <td class="has-text-right">238</td>
+                  <td class="has-text-right">0.396</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>DRM</td>
+                  <td><strong>PP (ours)</strong></td>
+                  <td class="has-text-right"><strong>478/480 (99.6%)</strong></td>
+                  <td class="has-text-right"><strong>475/480 (99.0%)</strong></td>
+                  <td class="has-text-right"><strong>99.4%</strong></td>
+                  <td class="has-text-right"><strong>2</strong></td>
+                  <td class="has-text-right"><strong>3</strong></td>
+                  <td class="has-text-right">0.871</td>
+                </tr>
+                <tr class="is-group-header">
+                  <td colspan="8">MoveIt / RRT-Connect &mdash; 480 trials/geometry (including registered ground-truth mesh baseline)</td>
+                </tr>
+                <tr>
+                  <td>RRT-Connect</td>
+                  <td>EH</td>
+                  <td class="has-text-right">455/480 (94.8%)</td>
+                  <td class="has-text-right">171/480 (35.6%)</td>
+                  <td class="has-text-right">37.6%</td>
+                  <td class="has-text-right">25</td>
+                  <td class="has-text-right">284</td>
+                  <td class="has-text-right">0.198</td>
+                </tr>
+                <tr>
+                  <td>RRT-Connect</td>
+                  <td>FI</td>
+                  <td class="has-text-right">416/480 (86.7%)</td>
+                  <td class="has-text-right">188/480 (39.2%)</td>
+                  <td class="has-text-right">45.2%</td>
+                  <td class="has-text-right">64</td>
+                  <td class="has-text-right">228</td>
+                  <td class="has-text-right">0.215</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>RRT-Connect</td>
+                  <td><strong>PP (ours)</strong></td>
+                  <td class="has-text-right"><strong>419/480 (87.3%)</strong></td>
+                  <td class="has-text-right"><strong>387/480 (80.6%)</strong></td>
+                  <td class="has-text-right"><strong>92.4%</strong></td>
+                  <td class="has-text-right">61</td>
+                  <td class="has-text-right"><strong>32</strong></td>
+                  <td class="has-text-right">0.350</td>
+                </tr>
+                <tr>
+                  <td>RRT-Connect</td>
+                  <td>GT mesh</td>
+                  <td class="has-text-right">407/480 (84.8%)</td>
+                  <td class="has-text-right">355/480 (74.0%)</td>
+                  <td class="has-text-right">87.2%</td>
+                  <td class="has-text-right">73</td>
+                  <td class="has-text-right">52</td>
+                  <td class="has-text-right">0.704</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-takeaway">
+            <strong>Summary:</strong> Under shared PP geometry, DRM-PP outperforms RRT-Connect-PP by +18.3 equally weighted interface points (Wilcoxon $p=0.00063$). Under RRT-Connect, the registration-free proxy outperforms the registered ground-truth mesh (<strong>80.6% vs. 74.0%</strong>, Fisher $p=0.0168$) in half the planning time (0.350 s vs. 0.704 s).
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Failure-Feedback Ablation -->
+      <div id="tab-ablation" class="tab-panel" role="tabpanel" hidden>
+        <div class="table-card">
+          <div class="table-container">
+            <table class="table is-fullwidth results-table">
+              <thead>
+                <tr>
+                  <th>Fixed Payload Case (Tier)</th>
+                  <th class="has-text-right">Task Success (%)</th>
+                  <th class="has-text-right">Plan Time (s)</th>
+                  <th class="has-text-right">Failed Seg.</th>
+                  <th class="has-text-right">Expanded Nodes</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-ours">
+                  <td><strong>Pooled Total (12 cases, 720 trials)</strong></td>
+                  <td class="has-text-right">85.3 &rarr; <strong>95.8</strong> (307 &rarr; 345 / 360)</td>
+                  <td class="has-text-right">1.239 &rarr; 1.407</td>
+                  <td class="has-text-right">16.72 &rarr; <strong>15.11</strong></td>
+                  <td class="has-text-right">5,115 &rarr; 6,654</td>
+                  <td><span class="interpretation-badge is-pos">+10.5 pp overall</span></td>
+                </tr>
+                <tr>
+                  <td>Cow&ndash;A (Hard)</td>
+                  <td class="has-text-right">36.7 &rarr; <strong>100.0</strong></td>
+                  <td class="has-text-right">1.803 &rarr; 1.742</td>
+                  <td class="has-text-right">25.0 &rarr; 25.0</td>
+                  <td class="has-text-right">5,035 &rarr; 4,965</td>
+                  <td><span class="interpretation-badge is-pos">reliability-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Cow&ndash;B (Middle)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right">0.671 &rarr; 0.650</td>
+                  <td class="has-text-right">20.0 &rarr; 19.0</td>
+                  <td class="has-text-right">1,720 &rarr; 1,486</td>
+                  <td><span class="interpretation-badge is-pos">modest efficiency-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Cow&ndash;C (Middle)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right">0.820 &rarr; <strong>0.679</strong></td>
+                  <td class="has-text-right">23.0 &rarr; <strong>16.0</strong></td>
+                  <td class="has-text-right">1,432 &rarr; <strong>719</strong></td>
+                  <td><span class="interpretation-badge is-pos">efficiency-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Cow&ndash;D (Easy)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right"><strong>0.415</strong> &rarr; 1.185</td>
+                  <td class="has-text-right"><strong>4.0</strong> &rarr; 18.0</td>
+                  <td class="has-text-right"><strong>500</strong> &rarr; 5,540</td>
+                  <td><span class="interpretation-badge is-neg">efficiency-negative</span></td>
+                </tr>
+                <tr>
+                  <td>Knife&ndash;A (Hard)</td>
+                  <td class="has-text-right"><strong>100.0</strong> &rarr; 60.0</td>
+                  <td class="has-text-right"><strong>1.361</strong> &rarr; 5.412</td>
+                  <td class="has-text-right">17.9 &rarr; 17.7</td>
+                  <td class="has-text-right"><strong>805</strong> &rarr; 42,511</td>
+                  <td><span class="interpretation-badge is-neg">reliability-negative</span></td>
+                </tr>
+                <tr>
+                  <td>Knife&ndash;B (Easy)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right">0.565 &rarr; 0.616</td>
+                  <td class="has-text-right">7.0 &rarr; 8.0</td>
+                  <td class="has-text-right">1,160 &rarr; 1,334</td>
+                  <td><span class="interpretation-badge is-neutral">near-neutral</span></td>
+                </tr>
+                <tr>
+                  <td>Zebra&ndash;A (Hard)</td>
+                  <td class="has-text-right">0.0 &rarr; <strong>100.0</strong></td>
+                  <td class="has-text-right">0.904 &rarr; 0.899</td>
+                  <td class="has-text-right">19.0 &rarr; <strong>17.0</strong></td>
+                  <td class="has-text-right">1,845 &rarr; <strong>1,491</strong></td>
+                  <td><span class="interpretation-badge is-pos">reliability-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Cat&ndash;A (Easy)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right">1.002 &rarr; <strong>0.891</strong></td>
+                  <td class="has-text-right">10.0 &rarr; <strong>7.0</strong></td>
+                  <td class="has-text-right">966 &rarr; <strong>606</strong></td>
+                  <td><span class="interpretation-badge is-pos">modest efficiency-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Cracker box (Hard)</td>
+                  <td class="has-text-right">90.0 &rarr; <strong>96.7</strong></td>
+                  <td class="has-text-right">5.056 &rarr; <strong>2.440</strong></td>
+                  <td class="has-text-right">48.0 &rarr; <strong>24.0</strong></td>
+                  <td class="has-text-right">44,585 &rarr; <strong>17,297</strong></td>
+                  <td><span class="interpretation-badge is-pos">reliability/efficiency-positive</span></td>
+                </tr>
+                <tr>
+                  <td>Mustard bottle (Middle)</td>
+                  <td class="has-text-right">100.0 &rarr; 96.7</td>
+                  <td class="has-text-right">0.780 &rarr; 1.020</td>
+                  <td class="has-text-right">16.0 &rarr; 18.4</td>
+                  <td class="has-text-right">608 &rarr; 676</td>
+                  <td><span class="interpretation-badge is-neg">efficiency-negative</span></td>
+                </tr>
+                <tr>
+                  <td>Mug&ndash;A (Easy)</td>
+                  <td class="has-text-right">100.0 &rarr; 100.0</td>
+                  <td class="has-text-right">0.569 &rarr; 0.571</td>
+                  <td class="has-text-right">0.0 &rarr; 0.0</td>
+                  <td class="has-text-right">5 &rarr; 5</td>
+                  <td><span class="interpretation-badge is-neutral">neutral</span></td>
+                </tr>
+                <tr>
+                  <td>Mug&ndash;B (Hard)</td>
+                  <td class="has-text-right">96.7 &rarr; 96.7</td>
+                  <td class="has-text-right">0.920 &rarr; 0.899</td>
+                  <td class="has-text-right">10.8 &rarr; 11.3</td>
+                  <td class="has-text-right">2,722 &rarr; 3,221</td>
+                  <td><span class="interpretation-badge is-neutral">near-neutral</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-takeaway">
+            <strong>Topology Dependence &amp; Clearance Audit:</strong> Comparing A0 ($\lambda_f=0$, 1 SCS attempt) &rarr; A1 ($\lambda_f=0.5$, 5 attempts) across 720 trials raises pooled task success from <strong>85.3%</strong> (307/360) to <strong>95.8%</strong> (345/360) and rescues corridor failures when an alternative sparse corridor exists (Zebra&ndash;A $0\% \to 100\%$, Cow&ndash;A $36.7\% \to 100\%$). Across 239 paired trajectories, A1 raises minimum payload clearance from <strong>12.08 mm</strong> to <strong>18.05 mm</strong> and increases non-support goal clearance by <strong>23.2%</strong> ($p \le 2.36 \times 10^{-5}$).
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsection B: Qualitative Simulation Comparison -->
+      <h3 class="title is-4 subsection-title mt-6" id="simulation">Qualitative Simulation Comparison</h3>
+      <p class="subsection-lead">
+        Drag the divider across any of the 6 frozen open-vocabulary shelf tasks to compare <strong>Empty-Hand (EH, left)</strong> against <strong>PA-DRM Payload Proxy (PP, right)</strong> from the exact same scene, grasp snapshot, and VLM placement intent.
+      </p>
+
+      <div class="compare-shell">
+        <div class="compare-controls">
+          <div class="compare-task-pills" role="group" aria-label="Simulation Task Selector">
+            <button type="button" class="compare-task-btn is-active" data-sim-task="zebra">(a) Zebra</button>
+            <button type="button" class="compare-task-btn" data-sim-task="cracker">(b) Cracker Box</button>
+            <button type="button" class="compare-task-btn" data-sim-task="cow">(c) Cow</button>
+            <button type="button" class="compare-task-btn" data-sim-task="knife">(d) Knife</button>
+            <button type="button" class="compare-task-btn" data-sim-task="mug">(e) Mug</button>
+            <button type="button" class="compare-task-btn" data-sim-task="drill">(f) Power Drill</button>
+          </div>
+          <button type="button" id="toggle-sim-view" class="button is-small is-rounded is-light">
+            <i class="fas fa-th mr-1" aria-hidden="true"></i> View All 6 Pairs Figure
+          </button>
+        </div>
+
+        <div id="sim-slider-shell">
+          <div class="compare-prompt-bar">
+            <strong id="compare-prompt-text">(a) "Place the zebra on the second shelf"</strong>
+            <span class="compare-hint-text">Drag handle or use &larr; / &rarr; keys</span>
+          </div>
+
+          <div id="compare-stage" class="compare-stage" tabindex="0" role="slider" aria-label="Before and after comparison between Empty-Hand and PA-DRM" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+            <img id="compare-img-pp" src="static/images/sim_pairs/zebra_pp.png" alt="PA-DRM Payload Proxy trajectory succeeding in simulation">
+            <div class="compare-overlay">
+              <img id="compare-img-eh" src="static/images/sim_pairs/zebra_eh.png" alt="Empty-Hand baseline colliding in simulation">
+            </div>
+            <span class="compare-badge is-left">Empty-Hand (EH)</span>
+            <span class="compare-badge is-right">PA-DRM (Ours)</span>
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-knob"><i class="fas fa-arrows-alt-h"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-overview-shell" hidden>
+          <div class="zoomable-figure" role="button" tabindex="0" data-caption="Representative frozen full-pipeline placement interfaces (a)–(f): left shows empty-hand planning (EH) colliding, right shows PA-DRM payload proxy (PP) selecting a feasible goal and collision-free trajectory.">
+            <img src="static/images/simulation.png" alt="Qualitative simulation comparisons across 6 open-vocabulary shelf placement tasks">
+            <span class="zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
+          </div>
+          <div class="sim-legend-grid">
+            <div class="sim-legend-item"><strong>(a)</strong> &ldquo;Place the zebra on the second shelf&rdquo;</div>
+            <div class="sim-legend-item"><strong>(b)</strong> &ldquo;Put the cracker box on the right side of shelf two&rdquo;</div>
+            <div class="sim-legend-item"><strong>(c)</strong> &ldquo;Set the cow down at the center of the second shelf&rdquo;</div>
+            <div class="sim-legend-item"><strong>(d)</strong> &ldquo;Position the knife in the middle of shelf two&rdquo;</div>
+            <div class="sim-legend-item"><strong>(e)</strong> &ldquo;Place the mug to the zebra&rsquo;s right&rdquo;</div>
+            <div class="sim-legend-item"><strong>(f)</strong> &ldquo;Rest the power drill at the center of the second shelf&rdquo;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsection C: Real-World Franka Panda Validation -->
+      <h3 class="title is-4 subsection-title mt-6" id="hardware">Real-World Franka Panda Validation</h3>
+      <p class="subsection-lead">
+        Across 45 blind-audited physical trials on a 7-DoF Franka Panda (<em>bottle</em>, <em>cow</em>, and <em>zebra</em>; $N=15$/method), PA-DRM achieves <strong>86.7% (13/15)</strong> task success versus <strong>6.7% (1/15)</strong> for Empty-Hand and <strong>40.0% (6/15)</strong> for Fixed Inflation.
+      </p>
+
+      <div class="columns is-vcentered">
+        <div class="column is-8">
+          <div class="figure-block">
+            <div class="zoomable-figure" role="button" tabindex="0" data-caption="Physical Franka Panda shelf setup (a), baseline w/o PA colliding with the shelf (b), and PA-DRM with PA executing a collision-free post-grasp trajectory (c).">
+              <img src="static/images/experiment.png" alt="Real-world hardware setup and qualitative comparison on Franka Panda">
+              <span class="zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
+            </div>
+            <p class="figure-caption">
+              <strong>Physical comparison.</strong> (a) Real-world shelf workspace with VLM-instantiated placement intent $\mathcal{I}$ and perceived proxy $\hat{P}$. (b) Without payload awareness (<em>w/o PA</em>), the carried zebra strikes the shelf divider. (c) <strong>PA-DRM (<em>with PA</em>)</strong> selects a payload-safe route from the identical grasp (bottle 5/5, cow 4/5, zebra 4/5).
+            </p>
+          </div>
+        </div>
+        <div class="column is-4">
+          <div class="figure-block">
+            <div class="zoomable-figure" role="button" tabindex="0" data-caption="Physical Franka Emika Panda shelf manipulation workspace during a cow grasp-and-place trial.">
+              <img src="static/images/hardware_setup.png" alt="Franka Panda physical experimental workspace">
+              <span class="zoom-hint"><i class="fas fa-search-plus" aria-hidden="true"></i> Click to zoom</span>
+            </div>
+            <p class="figure-caption">
+              Hardware setup: Franka Panda with calibrated RGB-D sensing during a cow shelf-placement trial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 section-title">BibTeX</h2>
+      <div class="bibtex-wrapper">
+        <button type="button" id="copy-bibtex-btn" class="button is-small is-light copy-bibtex-btn" aria-label="Copy BibTeX citation">
+          <span class="icon"><i class="far fa-copy"></i></span>
+          <span class="copy-label">Copy BibTeX</span>
+        </button>
+        <pre class="bibtex-pre"><code id="bibtex-code">@inproceedings{li2027padrm,
+  title     = {Payload-Aware Post-Grasp Planning for Open-Vocabulary Manipulation},
+  author    = {Li, Weibing and Wang, Yuhang and Li, Yehui},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer site-footer">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths has-text-centered">
+          <p>
+            This website is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p class="mt-2">
+            Built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>,
+            adapted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Zoom Image Lightbox Modal -->
+  <div id="image-lightbox" class="modal lightbox-modal" role="dialog" aria-modal="true" aria-label="Enlarged Figure View">
+    <div class="modal-background"></div>
+    <div class="modal-content">
+      <img id="lightbox-image" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button type="button" class="modal-close is-large" aria-label="Close figure zoom"></button>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button type="button" id="scroll-to-top" class="scroll-to-top" aria-label="Scroll back to top" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+  <script src="static/js/index.js?v=7"></script>
+</body>
+</html>
